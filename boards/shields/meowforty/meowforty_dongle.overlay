@@ -1,0 +1,19 @@
+#include "meowforty.dtsi"
+
+/ {
+    chosen {
+        zmk,physical-layout = &physical_layout_meowforty;
+        zmk,kscan = &dongle_kscan;
+    };
+
+    dongle_kscan: dongle_kscan {
+        compatible = "zmk,kscan-mock";
+        rows = <0>;
+        columns = <0>;
+        events = <0>;
+    };
+};
+
+&physical_layout_meowforty {
+    kscan = <&dongle_kscan>;
+};
